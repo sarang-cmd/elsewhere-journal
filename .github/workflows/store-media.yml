@@ -1,0 +1,49 @@
+name: Store Elsewhere media
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Temporary tarball URL that contains the assets folder
+        required: true
+      message:
+        description: Commit message
+        required: false
+        default: Add Elsewhere site assets
+
+permissions:
+  contents: write
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Download and unpack the site assets
+        env:
+          MEDIA_URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 5 "$MEDIA_URL" -o /tmp/elsewhere-assets.tar.gz
+          rm -rf assets
+          tar -xzf /tmp/elsewhere-assets.tar.gz
+          test -f assets/css/site.css
+          test -f assets/js/app.js
+          test -f assets/images/kyoto-hero.jpg
+          test -f assets/fonts/fraunces.woff2
+          find assets -type f | sort
+      - name: Commit the assets
+        env:
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          if git diff --cached --quiet; then
+            echo "Assets already up to date."
+          else
+            git commit -m "$MESSAGE"
+            git push
+          fi
