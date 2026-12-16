@@ -157,7 +157,7 @@
       <li class="page-card${next ? ' page-card--next' : ''}" data-destination="${d.slug}">
         <a class="card__link" href="/${d.slug}" data-link="destination" data-destination="${d.slug}" aria-label="${next ? `Next journey: ${esc(d.name)}, ${esc(d.country)}` : `Explore ${esc(d.name)}, ${esc(d.country)}`}">
           <figure class="card__media">
-            <img src="/assets/images/${d.slug}-card.jpg" alt="${esc(d.cardAlt)}" width="900" height="1200" loading="${next ? 'lazy' : 'eager'}" decoding="async"${next ? '' : ' fetchpriority="high"'}>
+            <img src="https://cdn.jsdelivr.net/gh/sarang-cmd/elsewhere-journal@main/assets/images/${d.slug}-card.jpg" alt="${esc(d.cardAlt)}" width="900" height="1200" loading="${next ? 'lazy' : 'eager'}" decoding="async"${next ? '' : ' fetchpriority="high"'}>
             <figcaption class="card__meta">${esc(d.meta)}</figcaption>
           </figure>
           <div class="card__body">
@@ -195,7 +195,7 @@
       <article class="destination">
         <section class="page-hero wrap" data-vt="${slug}" aria-labelledby="page-title">
           <figure class="detail-hero__media">
-            <img src="/assets/images/${slug}-hero.jpg" alt="${esc(d.heroAlt)}" width="2000" height="1125" fetchpriority="high" decoding="async">
+            <img src="https://cdn.jsdelivr.net/gh/sarang-cmd/elsewhere-journal@main/assets/images/${slug}-hero.jpg" alt="${esc(d.heroAlt)}" width="2000" height="1125" fetchpriority="high" decoding="async">
             <figcaption class="hero__meta">${esc(d.meta)}</figcaption>
           </figure>
           <div class="page-head">
@@ -222,7 +222,7 @@
 
           <section class="detail" aria-labelledby="detail-heading">
             <figure class="detail__figure">
-              <img src="/assets/images/${slug}-detail.jpg" alt="${esc(d.detailAlt)}" width="1200" height="1000" loading="lazy" decoding="async">
+              <img src="https://cdn.jsdelivr.net/gh/sarang-cmd/elsewhere-journal@main/assets/images/${slug}-detail.jpg" alt="${esc(d.detailAlt)}" width="1200" height="1000" loading="lazy" decoding="async">
             </figure>
             <div class="detail__aside">
               <div class="detail__text">
@@ -497,8 +497,8 @@
   function preloadImages() {
     const urls = new Set();
     ORDER.forEach((slug) => {
-      urls.add(`/assets/images/${slug}-hero.jpg`);
-      urls.add(`/assets/images/${slug}-card.jpg`);
+      urls.add(`https://cdn.jsdelivr.net/gh/sarang-cmd/elsewhere-journal@main/assets/images/${slug}-hero.jpg`);
+      urls.add(`https://cdn.jsdelivr.net/gh/sarang-cmd/elsewhere-journal@main/assets/images/${slug}-card.jpg`);
     });
     urls.forEach((src) => {
       const img = new Image();
